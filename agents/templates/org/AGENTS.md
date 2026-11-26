@@ -57,7 +57,7 @@
 
 ## Dependency Defects
 
-- For evidenced defects in frameworks, plugins, or libraries, fix upstream first and consume the corrected fork while awaiting an official release. Use `upstream-dependency-fixes` for the workflow; preserve the task's authorization and test-execution boundaries.
+- For evidenced defects in frameworks, plugins, or libraries, fix upstream first and consume the corrected fork while awaiting an official release. Use `robuust:upstream-dependency-fixes` for the workflow; preserve the task's authorization and test-execution boundaries.
 
 ## Testing and Verification
 
