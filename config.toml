@@ -65,6 +65,9 @@ enabled = true
 [plugins."cheatsheet@joost-local"]
 enabled = true
 
+[plugins."ponytail@ponytail"]
+enabled = true
+
 [mcp_servers.github]
 url = "https://api.githubcopilot.com/mcp/"
 bearer_token_env_var = "GITHUB_PAT_TOKEN"
@@ -94,7 +97,7 @@ url = "https://api.harvestapp.com/mcp"
 [mcp_servers.node_repl]
 args = []
 command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
-env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY"]
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_APP_RUNTIME_CLI_PATH"]
 startup_timeout_sec = 120
 
 [mcp_servers.node_repl.env]
@@ -109,10 +112,11 @@ NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1111.21308"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/joostwaaijer/.codex/plugins/cache/openai-bundled/browser/26.1111.21308/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1120.50957"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/joostwaaijer/.codex/plugins/cache/openai-bundled/browser/26.1120.50957/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_SERVICE_PATH = "/Users/joostwaaijer/.codex/computer-use/Codex Computer Use.app"
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+NODE_REPL_LAZY_TRUSTED_WORKER = "0"
 
 [mcp_servers.craft_twig_rules]
 command = "/Users/joostwaaijer/.nvm/versions/node/v24.15.0/bin/node"
@@ -137,6 +141,10 @@ source = "https://github.com/cloudflare/skills.git"
 [marketplaces.joost-local]
 source_type = "local"
 source = "/Users/joostwaaijer/.codex/apps/cheatsheet"
+
+[marketplaces.ponytail]
+source_type = "git"
+source = "https://github.com/DietrichGebert/ponytail.git"
 
 [desktop]
 localeOverride = "en-US"
@@ -615,6 +623,29 @@ trust_level = "trusted"
 [projects."/Users/joostwaaijer/Documents/workspace/craft-facebook-conversion"]
 trust_level = "trusted"
 
+[projects."/Users/joostwaaijer/Documents/workspace/craft-reverserelations"]
+trust_level = "trusted"
+
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 6
+
+[tui]
+screen_reader_detection_done = true
+
+[tui.model_availability_nux]
+"gpt-6.1-sol" = 1
+
+[hooks.state]
+
+[hooks.state."ponytail@ponytail:hooks/claude-codex-hooks.json:session_start:0:0"]
+trusted_hash = "sha256:defea43402fc8edba23234c694a1117cf80efc2da38968a40a1004cd9d63f725"
+trusted_content_hash = "sha256:58c04f253652135c9a99fd0e9b96c7fa9182bb73b9900b8bc12c7b5291b98390"
+
+[hooks.state."ponytail@ponytail:hooks/claude-codex-hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:5aa5ec474e0bb546f207794993b37fdf7507e54a64e09216be164c5b7b42a197"
+trusted_content_hash = "sha256:58c04f253652135c9a99fd0e9b96c7fa9182bb73b9900b8bc12c7b5291b98390"
+
+[hooks.state."ponytail@ponytail:hooks/claude-codex-hooks.json:subagent_start:0:0"]
+trusted_hash = "sha256:5b2c1dfa8c7ecc5e8881c8e69479f65d46ed727e0bc5b8e7b4553cee9e5c3daf"
+trusted_content_hash = "sha256:58c04f253652135c9a99fd0e9b96c7fa9182bb73b9900b8bc12c7b5291b98390"
