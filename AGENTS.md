@@ -25,6 +25,10 @@
 - Before repository edits, confirm the selected repository, branch or worktree, and existing local changes. Preserve user-authored work and use the checkout authorized for the task.
 - Carry settled decisions across follow-ups. Revisit them only when new evidence or changed requirements warrant it, and explain the practical effect on the existing solution. Treat necessary discovery and changed requirements as legitimate iteration.
 
+# Project Setup
+
+- Before starting work in a project with a stack supported by `robuust/boost`, verify that the integration is configured in the target checkout and that the applicable generated skills are available under `.agents/skills/`. If Boost or a required project skill is missing, tell the user which checkout and setup step are missing. Ask the user to install or sync Robuust Boost and pause the project task until the setup is complete and verified.
+
 # Chat Coordination
 
 - When coordinating an agreed roadmap across chats, start each independently scoped follow-up task in a new chat with clean context. Hand over only its goal, scope, relevant decisions, repository and branch context, dependencies, verification authorization, and the coordinating chat's ID.
@@ -36,7 +40,7 @@
 # Implementation Choices
 
 - Before adding or modifying PHP or JavaScript declarations, read and apply the shared [Code Documentation](agents/templates/org/AGENTS.md#code-documentation) rules to the declarations in scope.
-- Before implementing or changing Laravel + Vue Inertia behavior, use the shared `inertia-best-practices` skill from `robuust/robuust-agents` and apply its developer decision workflow to any uncovered choice.
+- Before implementing or changing Laravel + Vue Inertia behavior, use the project's Boost-managed `.agents/skills/inertia-best-practices/SKILL.md` and apply its developer decision workflow to any uncovered choice.
 - Before adding abstractions, transport handling, local state, or dependencies, inspect the relevant existing implementation and supported framework or library APIs. Prefer the smallest solution that fits the established contracts, and explain any necessary departure from existing patterns.
 - Keep authoritative data and behavior in their owning layer. Avoid duplicate state, parallel validation, or renamed copies of existing contract fields without an evidenced need.
 - Complete the agreed behavior and required checks. Propose optional refinements only when their practical benefit justifies the extra work; avoid unrelated cleanup and repeated redesign without new evidence.

@@ -45,4 +45,4 @@ Documentation is conditional evidence, not a mandatory orientation step. Do not 
 
 Documentation determines API validity and framework defaults; only project evidence can establish a local convention. Never embed complete documentation in a rule or skill.
 
-For implementation after the audit, use the relevant [`be-craft`](../../../../skills/be-craft/SKILL.md), [`fe-craft`](../../../../skills/fe-craft/SKILL.md), or [`tailwind-patterns-twig`](../tailwind-patterns-twig/SKILL.md) skill. Proposing conventions alone does not authorize code changes.
+For implementation after the audit, use the applicable `be-craft`, `fe-craft` or `tailwind-patterns-twig` skill from the target project's `.agents/skills/`. Proposing conventions alone does not authorize code changes.

@@ -7,9 +7,10 @@ Personal Codex configuration. This repository's root maps directly to
 
 - `config.toml`: current settings, MCP configuration, and local project settings.
 - `AGENTS.md`: global agent instructions.
-- `skills/`: user-installed skills. The `inertia-best-practices` and
-  `notion-pages` symlinks load shared skills from the `robuust-agents`
-  checkout. Other managed skills are local copies.
+- `skills/`: user-installed skills. The `notion-pages` symlink loads a shared
+  skill from the `robuust-agents` checkout. Other managed skills are local
+  copies. Robuust Boost stack skills are loaded from the target project's
+  `.agents/skills/`.
 - `agents/`: personal profiles and the supporting instruction references/template.
 - `references/robuust-agents/`: reference-only snapshots of related guidance;
   these are not installed skills.

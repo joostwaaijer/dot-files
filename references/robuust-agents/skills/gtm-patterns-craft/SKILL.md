@@ -28,6 +28,6 @@ Maintain the project's tracking contract for initial loads and navigation. For r
 
 ## Related skills
 
-- Use [`fe-craft`](../../../../skills/fe-craft/SKILL.md) for Twig composition and applicable local rules.
-- Use [`hotwired-patterns-craft`](../../../../skills/hotwired-patterns-craft/SKILL.md) when the task changes Turbo/Stimulus interaction architecture.
+- Use `fe-craft` from the target project's `.agents/skills/` for Twig composition and applicable local rules.
+- Use `hotwired-patterns-craft` from the same directory when the task changes Turbo or Stimulus interactions.
 - Use [`seo-patterns-craft`](../seo-patterns-craft/SKILL.md) for requested canonical, indexing, or redirect work; analytics work alone does not require an SEO audit.

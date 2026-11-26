@@ -17,4 +17,4 @@ Do not fetch Craft documentation for CSS- or Tailwind-only work. Call `search-cr
 - Preserve responsive, hover, focus, disabled, and reduced-motion behavior where applicable.
 - Do not turn a focused visual change into a CSS architecture rewrite.
 
-Use [`fe-craft`](../../../../skills/fe-craft/SKILL.md) when template composition or accessibility needs work. Use [`infer-craft-conventions`](../infer-craft-conventions/SKILL.md) for requested convention discovery or recording.
+Use `fe-craft` from the target project's `.agents/skills/` when template composition or accessibility needs work. Use [`infer-craft-conventions`](../infer-craft-conventions/SKILL.md) for requested convention discovery or recording.

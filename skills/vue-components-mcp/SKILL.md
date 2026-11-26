@@ -47,7 +47,9 @@ Writing, modifying, deleting or running tests, including automated browser scena
 
 ## Related workflows and delivery
 
-- When composing components with Inertia forms, use [inertia-patterns](../inertia-patterns/SKILL.md) for submission/error ownership and form composition. Resolve slot forwarding for each component separately before using `:as="Form"`.
-- For design-reference implementation, pair with [`design-slice-inertia`](../design-slice-inertia/SKILL.md).
-- For explicitly requested Vue test work, use [`vue-vitest-coverage`](../vue-vitest-coverage/SKILL.md) and preserve the real component contract in fixtures and stubs.
+Load related Robuust Boost skills from the target project's `.agents/skills/` when their scope applies.
+
+- When composing components with Inertia forms, use `inertia-patterns` for submission and error ownership and form composition. Resolve slot forwarding for each component separately before using `:as="Form"`.
+- For design-reference implementation in Laravel and Inertia, use `design-slice-inertia`.
+- For explicitly requested Vue test work in a project using the Boost Inertia integration, use `vue-vitest-coverage` and preserve the real component contract in fixtures and stubs.
 - Explain component or token choices when they affect the outcome. Include unusual API details or material gaps; routine changes do not need an inventory of every import, prop, and event.

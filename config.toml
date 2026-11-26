@@ -66,7 +66,7 @@ enabled = true
 enabled = true
 
 [plugins."ponytail@ponytail"]
-enabled = true
+enabled = false
 
 [plugins."robuust@robuust"]
 enabled = true
@@ -175,7 +175,27 @@ git-pr-instructions = "- Before creating or updating a pull request, find the re
 git-pr-watch-auto-merge = true
 enabled-reasoning-efforts = ["low", "medium", "high", "xhigh", "ultra", "persistent", "max"]
 migratedFollowUpQueueToSteer = true
-default-workspace-full-view = true
+default-workspace-full-view = false
+autoArchiveAfterDays = 7
+appearanceDarkCodeThemeId = "temple"
+browser-show-full-url = true
+
+[desktop.appearanceDarkChromeTheme]
+accent = "#e4f222"
+accentSource = "custom"
+contrast = 60
+ink = "#c7e6da"
+opaqueWindows = false
+surface = "#02120c"
+
+[desktop.appearanceDarkChromeTheme.fonts]
+code = '"Jetbrains Mono"'
+ui = "Inter"
+
+[desktop.appearanceDarkChromeTheme.semanticColors]
+diffAdded = "#40c977"
+diffRemoved = "#fa423e"
+skill = "#ad7bf9"
 
 [shell_environment_policy.set]
 NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "9230e2bd8b24b7ac7a0ba6774c64bf0d78ecdabbdd91d0ed627b02a587bae2df"

@@ -32,4 +32,4 @@ If validation is deferred, say so briefly and name the checks you would run late
 
 If you do validate, keep it minimal and directly relevant to the changed files or behavior.
 
-For UI slicing, pair with [`design-slice-inertia`](../../../../skills/design-slice-inertia/SKILL.md). Use [`vue-vitest-coverage`](../../../../skills/vue-vitest-coverage/SKILL.md) only once Vue test work is explicitly requested.
+For UI slicing in Laravel and Inertia, use `design-slice-inertia` from the target project's `.agents/skills/`. Use `vue-vitest-coverage` from the same directory when Vue test work is explicitly requested.

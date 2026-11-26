@@ -30,4 +30,4 @@ Keep URL ownership and metadata coherent for the requested page states. Review a
 
 ## Related skills
 
-Use [`fe-craft`](../../../../skills/fe-craft/SKILL.md) for template composition, [`be-craft`](../../../../skills/be-craft/SKILL.md) for server behavior, and [`hotwired-patterns-craft`](../../../../skills/hotwired-patterns-craft/SKILL.md) when Turbo affects URL state or metadata. Use [`gtm-patterns-craft`](../gtm-patterns-craft/SKILL.md) only when the request includes analytics tracking.
+Load the applicable skill from the target project's `.agents/skills/`. Use `fe-craft` for template composition, `be-craft` for server behavior and `hotwired-patterns-craft` when Turbo affects URL state or metadata. Use [`gtm-patterns-craft`](../gtm-patterns-craft/SKILL.md) only when the request includes analytics tracking.
