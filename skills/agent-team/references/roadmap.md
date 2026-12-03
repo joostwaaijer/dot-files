@@ -14,7 +14,7 @@ Create a user-owned task chat only when the user explicitly asks for one or appl
 
 Read the authoritative roadmap, actual prerequisites, applicable rules, and the latest accepted report for each relevant step. Identify the smallest coherent observable outcome, its acceptance criteria, relevant repositories and base revisions, and existing local changes. Reuse the authorized checkout and preserve its work. Freeze unsettled producer/consumer contracts before splitting dependent implementation.
 
-Use [step-handoff.md](../templates/step-handoff.md). A clean handoff contains:
+For software steps, apply the [PR scoping guidance](software.md#keep-prs-reviewable) before handing off implementation. Use [step-handoff.md](../templates/step-handoff.md). A clean handoff contains:
 
 - One goal, clear scope, and concrete completion criteria.
 - The initialization entrypoint, requirement references, relevant wireframe/design nodes, and the current domain/data/API contracts.

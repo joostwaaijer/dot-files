@@ -22,6 +22,7 @@ In scope, out of scope, and complete-when criteria:
 - Repositories, branch/worktree, expected base revisions and existing local changes:
 - Who owns each checkout during this task:
 - Prerequisite PRs and confirmed merge evidence:
+- Agreed PR split, if applicable, with each PR's outcome, acceptance criteria and dependencies:
 - PRs required to complete this step's merge gate, when known:
 - If starting steps together, the user's explicit instruction and the independent paths they own:
 - Required producer/consumer contract and rollout order:

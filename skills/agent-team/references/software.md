@@ -10,6 +10,12 @@ Before implementing substantial custom interaction or infrastructure, inspect re
 
 Map the affected contracts and their owning layer before dividing implementation. Apply [parallelism.md](parallelism.md) to scheduling, write ownership, and independent review. In software work, shared manifests, lockfiles, migrations, public contracts, and integration edits need one owner.
 
+## Keep PRs reviewable
+
+Before assigning or starting implementation, identify the change a colleague should be able to review in one PR. Keep the code needed to understand that change together. If the task contains several independently reviewable changes, propose a split with the outcome, acceptance criteria and dependencies for each PR. Agree on the split with the user before implementing those changes and include it in the task handoff.
+
+During implementation, compare the growing diff with the agreed PR scope. As soon as additional work falls outside it, or the change becomes too large for a colleague to review as a whole, tell the user what grew and propose where to split it. A delegated implementer raises this with the coordinator, who brings it to the user. Agree on the revised scope before adding the extra work to the same diff. Independent work within the agreed scope can continue.
+
 ## Useful specialist briefs
 
 | Role | Task | Expected evidence |
@@ -34,3 +40,27 @@ Within the authorized verification scope, choose integration checks from concret
 Review the actual combined working diff, including overlapping assumptions, contract compatibility, and preservation of existing changes. Broaden checks only for an applicable project requirement or a concrete remaining risk.
 
 Before publication, complete the authorized local work and checks so the artifact is concrete and reviewable. Follow existing commit, push, PR, merge, and deployment boundaries. When reporting PR status, verify its live state; a merge is not deployment.
+
+## Interactive diff walkthrough
+
+When reporting a completed software change to the user, offer to walk through the diff together. Let the user opt in each time. The task chat makes the offer once for the combined change.
+
+If the user accepts, compare the current change with its agreed base. Show one actual diff hunk at a time, link to the relevant file and lines, and briefly explain what changed and why.
+
+Use fenced code blocks tagged with the file's language (for example, `php`, `vue` or `markdown`) so the chat can highlight the source. Copy the source lines verbatim, omitting Git's marker column. For a replacement, show the old and new snippets under separate labels in the user's language. For a pure addition or deletion, show just the relevant snippet and label it accordingly. Use plain text when the language is unknown.
+
+Invite feedback on those lines. The user can reply in plain text to ask a question, request an edit, continue or stop. Keep the current hunk visible in chat and wait for their reply before advancing. When using a question control, keep the turn active until they respond.
+
+Answer questions against the current hunk. After a requested edit within scope, refresh the diff and show the revised hunk so the user can review it before moving on.
+
+### Apply feedback after the full walkthrough
+
+As the user gives feedback, keep a short list of points that should guide future work. Capture the user's intent, the hunk or example that explains it, and where the rule applies. A fix specific to the current diff can be handled in that hunk. Keep proposed rule changes pending until the user has reviewed the last hunk and any requested revisions. If the walkthrough pauses, retain the list and the current position. Use the existing run state or handoff when the review spans chats.
+
+At the end, consolidate related points using the user's latest feedback. Check each point against the current instructions and apply the smallest useful change in the source that owns the rule.
+
+- Put project conventions in the working project's applicable instructions.
+- For a Boost skill, trace the installed skill to its maintained source and follow its existing synchronization process. Keep a project-specific exception in the project when the skill is shared.
+- Put feedback about how the user's agents plan, implement, coordinate or review in the relevant personal agent-team instructions or role profile.
+
+Reuse existing guidance that already covers a point. If the feedback leaves a rule's meaning or scope unclear, ask about that point and apply the settled ones. Verify the edits and close the review with a short account of which feedback changed which file, linking to the rules and identifying anything still unresolved.

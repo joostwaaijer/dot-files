@@ -15,4 +15,6 @@ Result: complete within scope | partial | blocked | failed
 - Matching deployment status and acceptance scope, where relevant:
 - Blocker or next action and its owner. If awaiting merge, name the pending PRs and the existing notification, active watch or new user message that will prompt the owner's recheck:
 
+When reporting completed software work to the user, offer the [interactive diff walkthrough](../references/software.md#interactive-diff-walkthrough).
+
 Send this report to the coordinator only when that messaging is authorized. Distinguish local completion from publication, merge, deployment and acceptance. On acceptance, the coordinator updates the active step's report pointer and retains earlier evidence.
