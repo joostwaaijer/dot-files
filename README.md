@@ -2,11 +2,13 @@
 
 Personal Codex configuration. This repository's root maps directly to
 `~/.codex`; the working checkout lives in that directory on the current Mac.
+Claude Code shares the global instructions: `~/.claude/CLAUDE.md` is a symlink
+to `~/.codex/AGENTS.md`.
 
 ## Included files
 
 - `config.toml`: current settings, MCP configuration, and local project settings.
-- `AGENTS.md`: global agent instructions.
+- `AGENTS.md`: global agent instructions for Codex and Claude Code.
 - `skills/`: user-installed skills. The `notion-pages` symlink loads a shared
   skill from the `robuust-agents` checkout. Other managed skills are local
   copies. Robuust Boost stack skills are loaded from the target project's
@@ -16,14 +18,14 @@ Personal Codex configuration. This repository's root maps directly to
   these are not installed skills.
 - `rules/` and `bin/`: local rules and helper scripts.
 - `automations/*/automation.toml`: automation definitions.
-- `git-instructions/`: physical local copies of the Git formatting instructions.
 - `mcp/craft-twig-rules/`: local Craft/Twig rules MCP, documentation CLI and
   original tests. It requires Node.js 20 or newer and no npm dependencies.
 
-The former shared-skill and Git-instruction symlinks were replaced with physical
-copies of their current contents, including local customizations. Their source
-was `/Users/joostwaaijer/Documents/workspace/robuust-agents`; edit and version
-the copies in this repository from now on. Supporting policy references are
+The former shared-skill symlinks were replaced with physical copies of their
+current contents, including local customizations. Their source was
+`/Users/joostwaaijer/Documents/workspace/robuust-agents`; edit and version the
+copies in this repository from now on. Git formatting rules come from the
+`robuust:git-conventions` plugin skill instead of local copies. Supporting policy references are
 local too. Conditional guidance for intentionally uninstalled skills stays in
 `references/robuust-agents/`, preserving those exclusions.
 The Craft rules MCP and its fallback CLI are maintained in this repository too;
@@ -48,19 +50,10 @@ new skills retain normal discovery, with edits and external actions bounded
 by the requested task and existing authorization rules. No upstream plugin or
 automatic updater manages these personal copies.
 
-The scheduled **Review Robuust agent updates** task replaces the former sync task.
-It fetches upstream history, compares new logical changes with the personal
-versions, and proposes adoption, adaptation or skipping each change. Every
-proposal keeps an individual user decision; scheduled runs never apply changes,
-run tests or publish work. The operational checkpoint and proposal ledger live
-in `automations/sync-robuust-shared-skills/review-state.json`, outside version
-control. The initial baseline is the imported upstream revision, not the full
-permanent difference between the upstream and personal repositories.
-
-The legacy `bin/sync-robuust-skills` script skips synchronization while
-`git-instructions/` is a physical local directory; the review task does not call
-it. Do not use the shared repository's `scripts/sync-local.sh` for this personal
-setup: it links shared skills and overwrites the local `AGENTS.md`.
+Do not run the legacy `bin/sync-robuust-skills` script: its guard relied on a
+local `git-instructions/` directory, which no longer exists. Do not use the
+shared repository's `scripts/sync-local.sh` for this personal setup: it links
+shared skills and overwrites the local `AGENTS.md`.
 
 ## Excluded files
 
