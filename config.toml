@@ -1,8 +1,8 @@
-model = "gpt-6.2-sol"
-model_reasoning_effort = "high"
+model = "gpt-6.2-astra"
+model_reasoning_effort = "xhigh"
 sandbox_mode = "danger-full-access"
 notify = ["/Users/joostwaaijer/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
-service_tier = "default"
+service_tier = "priority"
 model_reasoning_summary = "detailed"
 
 [projects."/Users/joostwaaijer/Documents/workspace/haarhuis-portaal"]
@@ -118,8 +118,8 @@ NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1120.50957"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/joostwaaijer/.codex/plugins/cache/openai-bundled/browser/26.1120.50957/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1123.101703"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/joostwaaijer/.codex/plugins/cache/openai-bundled/browser/26.1123.101703/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_SERVICE_PATH = "/Users/joostwaaijer/.codex/computer-use/Codex Computer Use.app"
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
 NODE_REPL_LAZY_TRUSTED_WORKER = "0"
@@ -127,14 +127,6 @@ NODE_REPL_LAZY_TRUSTED_WORKER = "0"
 [mcp_servers.craft_twig_rules]
 command = "/Users/joostwaaijer/.nvm/versions/node/v24.15.0/bin/node"
 args = ["/Users/joostwaaijer/.codex/mcp/craft-twig-rules/bin/mcp.mjs"]
-
-[marketplaces.openai-bundled]
-source_type = "local"
-source = "/Users/joostwaaijer/.codex/.tmp/bundled-marketplaces/openai-bundled"
-
-[marketplaces.openai-primary-runtime]
-source_type = "local"
-source = "/Users/joostwaaijer/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
 
 [marketplaces.claude-plugins-official]
 source_type = "git"
@@ -659,6 +651,18 @@ trust_level = "trusted"
 [projects."/Users/joostwaaijer/Documents/workspace/boost"]
 trust_level = "trusted"
 
+[projects."/Users/joostwaaijer/Documents/workspace/rikhof-tuinen"]
+trust_level = "trusted"
+
+[projects."/Users/joostwaaijer/Documents/workspace/rikhof-rust-tuinen"]
+trust_level = "trusted"
+
+[projects."/Users/joostwaaijer/Documents/ChatGPT/Laravel Inertia Rust Template"]
+trust_level = "trusted"
+
+[projects."/Users/joostwaaijer/Documents/workspace/laravel-inertia-rust-template"]
+trust_level = "trusted"
+
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 6
@@ -685,4 +689,16 @@ trusted_content_hash = "sha256:58c04f253652135c9a99fd0e9b96c7fa9182bb73b9900b8bc
 
 [hooks.state."robuust-defaults@robuust:hooks/hooks.json:session_start:0:0"]
 trusted_hash = "sha256:aacea468910164674a5697a714c1cdffd9209c76bcbc24842a77a4f3ea2b543e"
-trusted_content_hash = "sha256:4aa3cd0ac498f47baea5d38b9c78a343860d65268e878b68d09f7521e631c3e7"
+trusted_content_hash = "sha256:30a6a05c5abef7ddb2eee151df022f99894e6e4a6625ef766edf60e075ad5021"
+
+[mcp_servers.herd]
+command = "herd"
+args = ["mcp"]
+
+[marketplaces.openai-primary-runtime]
+source_type = "local"
+source = "/Users/joostwaaijer/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
+
+[marketplaces.openai-bundled]
+source_type = "local"
+source = "/Users/joostwaaijer/.codex/.tmp/bundled-marketplaces/openai-bundled"
