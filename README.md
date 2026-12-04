@@ -50,10 +50,8 @@ new skills retain normal discovery, with edits and external actions bounded
 by the requested task and existing authorization rules. No upstream plugin or
 automatic updater manages these personal copies.
 
-Do not run the legacy `bin/sync-robuust-skills` script: its guard relied on a
-local `git-instructions/` directory, which no longer exists. Do not use the
-shared repository's `scripts/sync-local.sh` for this personal setup: it links
-shared skills and overwrites the local `AGENTS.md`.
+Do not use the shared repository's `scripts/sync-local.sh` for this personal
+setup: it links shared skills and overwrites the local `AGENTS.md`.
 
 ## Excluded files
 
