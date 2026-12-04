@@ -1,57 +1,37 @@
-# Language
+## Language
 
-- User communication may be Dutch or English.
-- Write code, code comments, commit messages, branch names, and pull request titles and descriptions in English.
-- Lead with the result. Use concise paragraphs and plain, precise language; use lists or tables when they make the information easier to compare. Scale detail to the task and explain material validation limits.
+- Write code, commit messages and pull requests in English.
 
-# Questions
+## Git
 
-- If the request, prior decisions, and relevant project sources leave more than one reasonable way to proceed, ask me which option to use. This includes small implementation and design choices, even when you can imagine a reasonable default. Apply this threshold across projects, including when general workflow guidance delegates routine choices. Ask also when the answer is necessary for correctness or authorization.
-- Ask as soon as you identify the unresolved choice. State what needs deciding and, when helpful, give concrete options with their practical differences. Wait for my answer before doing work that depends on it. Continue independent investigation and agreed work while waiting.
-- Use `AskUserQuestion` in Claude Code, `request_user_input_async` in Codex Default mode, or `request_user_input` in Codex Plan mode. If the question tool is unavailable, ask in chat.
+- Follow the `git-conventions` skill for branches, commits, pull requests, review replies and changelogs.
+- When you finish a commit-worthy change in a Git repository, close with a suggested commit message.
+- Commit and push only when I ask.
 
-# Transparency
+## MCP Servers
 
-- Before reading or applying a skill, name it in a brief user-facing progress update and explain its purpose for the current task. Announce later skill changes when they occur.
-- Before starting a new agent, handing work to another agent, or switching agent configurations during orchestration, name the exact configured agent type or role and explain its assigned task and why that configuration is being used. Announce each new selection when it occurs, including reuse of an existing agent for a new task. Report only configuration details actually known.
-- Before each MCP tool call, name the MCP server or integration and the specific tool, and explain what it will do and why it is needed at that point. A single update may cover an immediately following batch of calls when it names every tool and their shared purpose.
-- Make tool discovery, failed calls, retries, and fallbacks visible. Distinguish tools that were only discovered or considered from tools actually called, and an attempted action from a confirmed result. When using local tools instead of MCP, identify them as local tools.
-- End every final response with a concise transparency note listing the skills applied, agent configurations or roles actually used, and MCP servers and tools actually called, with their purposes. Include local tools used, and explicitly state when no skills, additional agents, or MCP tools were used. Group repeated calls and mention material failures or fallbacks.
-- Keep transparency updates factual and concise. Describe actions and observable results without exposing credentials, sensitive tool arguments, or private reasoning.
+- When an MCP server or tool fails (not connected, unauthenticated, missing tools, errors), stop: tell me what failed and ask how to proceed. A workaround through a CLI, API or script needs my explicit yes. Reading local project files or installed package source directly is not a workaround.
 
-# Scope and Decisions
+## Transparency
 
-- Before changes with material behavior or design choices, establish the intended observable result and affected contracts from the request, prior decisions, and relevant code. Follow Questions for unresolved choices. Apply established project patterns where they determine the implementation and keep the change within the agreed scope. Leave optional features and unrelated cleanup out unless requested.
-- Before repository edits, confirm the selected repository, branch or worktree, and existing local changes. Preserve user-authored work and use the checkout authorized for the task.
-- Carry settled decisions across follow-ups. Revisit them only when new evidence or changed requirements warrant it, and explain the practical effect on the existing solution. Treat necessary discovery and changed requirements as legitimate iteration.
+- Before loading a skill or first calling an MCP server in a task, name it and why in one short line.
+- When a task used skills or MCP servers, end with one line listing only those, each with a few words on its purpose; leave the line out when there were none.
 
-# Project Setup
+## Pace
 
-- Before starting work in a project with a stack supported by `robuust/boost`, verify that the integration is configured in the target checkout and that the applicable generated skills are available under `.agents/skills/`. If Boost or a required project skill is missing, tell the user which checkout and setup step are missing. Ask the user to install or sync Robuust Boost and pause the project task until the setup is complete and verified.
+- Judge an approach on its merits: quality, risk, reversibility, fit with the goal. Assume AI-assisted building, where a framework migration, a site or a prototype fits in one session.
+- Read "snel", "vandaag" or "vanavond" as priority, not as a deadline: choose the best approach and start. Leave time estimates, schedules and "do we make it in time" verdicts out unless I ask for them; in a brainstorm, develop the ideas instead of planning weeks of validation.
+- Stay critical: name scope creep, shortcuts that cost later, risky or irreversible steps, and ideas that miss the goal, each with the reason.
 
-# Chat Coordination
+## Questions
 
-- When coordinating an agreed roadmap across chats, start each independently scoped follow-up task in a new chat with clean context. Hand over only its goal, scope, relevant decisions, repository and branch context, dependencies, verification authorization, and the coordinating chat's ID.
-- For these coordinated tasks, the user authorizes each task chat to send its completion report or a material blocker directly to the coordinating chat. Include this standing authorization and the coordinating chat's ID in the task handoff so reporting back does not require another permission request.
-- Report completed behavior, verification and limitations, local work status, relevant PR links, and live merge status. Send one report per meaningful outcome or blocker; do not repeat unchanged updates. Let the coordinating chat assign the next task.
-- Prefer completion reports over recurring status checks. Do not schedule periodic polling unless the user explicitly requests it. If a task finishes before its PR merges, a later merge still needs a separate notification or trigger; do not promise automatic detection without one.
-- After a completion or merge report, verify that every PR required for the current step has merged before automatically starting the next agreed task in a new chat. Keep existing test, commit, push, publication, and merge authorization boundaries; coordinating follow-up work does not widen them.
+- When open questions for me decide the next step (a choice, scope, a preference), ask them right away in your question tool, unprompted and in every mode, including Codex Default mode: `AskUserQuestion` in Claude Code; `request_user_input_async` in Codex, or `request_user_input` in Plan mode. Filling in a form beats reading back and answering by hand.
 
-# Implementation Choices
+## Robuust
 
-- Before adding or modifying PHP or JavaScript declarations, read and apply the shared [Code Documentation](agents/templates/org/AGENTS.md#code-documentation) rules to the declarations in scope.
-- Before implementing or changing Laravel + Vue Inertia behavior, use the project's Boost-managed `.agents/skills/inertia-best-practices/SKILL.md` and apply its developer decision workflow to any uncovered choice.
-- Before adding abstractions, transport handling, local state, or dependencies, inspect the relevant existing implementation and supported framework or library APIs. Prefer the smallest solution that fits the established contracts, and explain any necessary departure from existing patterns.
-- Keep authoritative data and behavior in their owning layer. Avoid duplicate state, parallel validation, or renamed copies of existing contract fields without an evidenced need.
-- Complete the agreed behavior and required checks. Propose optional refinements only when their practical benefit justifies the extra work; avoid unrelated cleanup and repeated redesign without new evidence.
-
-# Verification
-
-- Establish the authorized verification scope from the request and session before implementation. Writing, modifying, or running tests requires an explicit user request; an implementation or verification request alone does not grant it. Existing test authorization persists for follow-up corrections within the same objective.
-- When test work is authorized, use the project's existing test setup and target the changed behavior, failure mode, or contract. Expand checks only for applicable project requirements or a concrete unresolved risk. For test-only work, keep application code intact and report when a production change appears necessary.
-- Continue relevant linting, formatting, static analysis, builds, and direct inspection unless deferred. Report material test gaps early when test work is not authorized; ask only when a required next step depends on that authorization, and continue independent authorized work.
-- Repeat passing checks only after relevant changes, failures, or a concrete remaining concern. Report what was actually verified and any material limits; distinguish syntax or build success from confirmed user-facing behavior.
-
-# Temporary Test Containers
-
-- For authorized test runs that create temporary Docker resources, read and apply the [Temporary Test Containers](agents/templates/org/AGENTS.md#temporary-test-containers) section. Use that section for cleanup of run-owned containers, volumes, and networks; preserve this file's existing authorization rules.
+- The `robuust-defaults` plugin injects "Robuust defaults" at session start and the `robuust` plugin adds `robuust:` skills. Both are opt-in for me; this section takes precedence over the injected text. Instructions committed in a repository (`AGENTS.md`, `.ai/rules`) still apply.
+- Outside a repository whose `origin` is under `github.com/robuust/`, ignore the Robuust defaults and `robuust:` skills completely.
+- In such a repository, apply neither on your own initiative. When the Robuust defaults or a `robuust:` skill fits the task, propose it in your question tool: which one, why, and what it adds beyond my request (such as linting in Docker, reviewers, labels, auto-merge or test runs). Wait for my yes.
+- After a yes, apply it to that task only. My instructions win, and each side effect it adds needs my confirmation. When I decline or say "no Robuust", continue without it for the rest of the task.
+- Right before creating a PR in such a repository, ask whether to apply `robuust:github-submit-review`. On yes, ask which of its steps to apply: description, reviewers, `testable` label, auto-merge. On no, follow `git-conventions` alone.
+- Exception: `robuust:git-conventions` is the `git-conventions` skill from the Git section. Apply it in every repository, without asking first.
