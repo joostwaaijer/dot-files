@@ -10,7 +10,10 @@
 
 ## MCP Servers
 
-- When an MCP server or tool fails (not connected, unauthenticated, missing tools, errors), stop: tell me what failed and ask how to proceed. A workaround through a CLI, API or script needs my explicit yes. Reading local project files or installed package source directly is not a workaround.
+- When an MCP tool rejects invalid input and it is clear the requested action did not run, correct the input and retry the same tool without asking.
+- When a read-only MCP call fails (for example a timeout or server error), retry it once.
+- For any other MCP failure, including when it is unclear whether a write ran, stop, tell me what failed and ask how to proceed.
+- A workaround through a CLI, API or script needs my explicit yes. Reading local project files or installed package source directly is not a workaround.
 
 ## Transparency
 
