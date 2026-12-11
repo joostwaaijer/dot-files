@@ -767,7 +767,3 @@ enabled = false
 [[skills.config]]
 path = "/Users/joostwaaijer/.codex/skills/writing-for-agents/SKILL.md"
 enabled = false
-
-[mcp_servers.herd]
-command = "herd"
-args = ["mcp"]
