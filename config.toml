@@ -716,6 +716,58 @@ trusted_content_hash = "sha256:58c04f253652135c9a99fd0e9b96c7fa9182bb73b9900b8bc
 trusted_hash = "sha256:aacea468910164674a5697a714c1cdffd9209c76bcbc24842a77a4f3ea2b543e"
 trusted_content_hash = "sha256:30a6a05c5abef7ddb2eee151df022f99894e6e4a6625ef766edf60e075ad5021"
 
+[[skills.config]]
+path = "/Users/joostwaaijer/.codex/skills/agent-team/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/joostwaaijer/.codex/skills/code-review/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/joostwaaijer/.codex/skills/codebase-design/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/joostwaaijer/.codex/skills/diagnosing-bugs/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/joostwaaijer/.codex/skills/domain-modeling/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/joostwaaijer/.codex/skills/joost-code-style-review/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/joostwaaijer/.codex/skills/prototype/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/joostwaaijer/.codex/skills/research/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/joostwaaijer/.codex/skills/resolving-merge-conflicts/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/joostwaaijer/.codex/skills/retro/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/joostwaaijer/.codex/skills/to-questionnaire/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/joostwaaijer/.codex/skills/vue-components-mcp/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "/Users/joostwaaijer/.codex/skills/writing-for-agents/SKILL.md"
+enabled = false
+
 [mcp_servers.herd]
 command = "herd"
 args = ["mcp"]
