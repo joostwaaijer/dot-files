@@ -71,6 +71,16 @@ def call_codex(role, prompt, schema, directory, writable, env, pass_fds=()):
     profile_file = home / f"agents/{role}.toml"
     profile = tomllib.loads(profile_file.read_text()) if profile_file.exists() else {}
     instructions = profile.get("developer_instructions", "")
+    if role == "implementer":
+        prompt += """
+During a correction, before adding state or a separate execution path, trace the normal path
+for the reported case. Reuse or simplify it if that resolves the finding within the approved
+paths and meets the criteria. If the extra behavior is necessary, say why in your summary.
+
+Report the status of your assigned edits. Return done when those edits are complete, even
+when independent review or runtime verification is pending. Record outstanding checks in
+limitations. Use partial when implementation work remains and identify the missing edits.
+"""
     with tempfile.TemporaryDirectory(prefix="issue-phase-") as temp:
         schema_file = Path(temp) / "schema.json"
         result_file = Path(temp) / "result.json"
